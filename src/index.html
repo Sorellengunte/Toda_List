@@ -1,11 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>todolist</title>
+  <meta charset="UTF-8"> 
+  <link rel="stylesheet" href="output.css">
+  <link rel="stylesheet" href="input.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <title>Todo List</title>
 </head>
-<body>
-    npm run dev
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white shadow-lg rounded-xl p-6 w-full max-w-2xl">
+    <h1 class="text-3xl font-bold mb-4 text-center">Ma Todo List</h1>
+    <div class="flex gap-2 mb-4">
+      <input id="taskInput" type="text" class="border w-full rounded-lg px-3 py-2" placeholder="Entrer une tâche">
+      <button onclick="ajouterTache()" class="bg-blue-600 text-white px-4 rounded-lg">Ajouter</button>
+    </div>
+
+    <table class="min-w-full border border-gray-300 rounded-lg">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="border px-4 py-2 text-left">Tâche</th>
+          <th class="border px-4 py-2">Modifier</th>
+          <th class="border px-4 py-2">Supprimer</th>
+        </tr>
+      </thead>
+      <tbody id="taskList" class="divide-y"></tbody>
+    </table>
+  </div>
+
+<script src="script.js"></script>
 </body>
-</html>
+</html>              
+

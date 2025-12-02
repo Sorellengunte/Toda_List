@@ -1,0 +1,113 @@
+
+
+
+
+
+
+
+let taskList = document.getElementById('taskList');
+
+function ajouterTache() {
+    let taskInput = document.getElementById('taskInput');
+    let taskText = taskInput.value.trim();// trim supprime les espaces vides au début et à la fin d’une chaîne de caractère
+
+    if (taskText === "") {
+        return;
+    }
+
+    let li = document.createElement('li');
+
+    // on utilise textContent pour mettre juste le texte
+    li.textContent = taskText;
+
+    //bouton modifier
+    let editButton = document.createElement('button');
+    editButton.textContent = 'Modifier';
+    editButton.style.backgroundColor = 'yellow';
+    editButton.style.border = 'none';
+    editButton.style.padding = '5px 10px';
+    editButton.style.cursor = 'pointer';
+   
+    editButton.onclick = function () {
+        editTask(li);
+    };
+
+    // bouton supprimer
+    let deleteButton = document.createElement('button');
+    deleteButton.textContent = 'Supprimer';
+     deleteButton.style.backgroundColor = 'red';
+    deleteButton.style.color = 'white';
+    deleteButton.style.border = 'none';
+    deleteButton.style.padding = '5px 10px';
+    deleteButton.style.cursor = 'pointer';
+     deleteButton.style.margin = '9px';
+    deleteButton.onclick = function () {
+        deleteTask(li);
+    };
+
+    li.appendChild(editButton); // appendChild ajoute un élément enfant à un élément parent dans le DOM
+    li.appendChild(deleteButton);
+    
+
+    taskList.appendChild(li);
+
+    taskInput.value = ""; // vider input après ajout
+}
+
+// fonction modifier
+function editTask(taskItem) {
+    let taskTextElement = taskItem.firstChild; // récupère le texte
+    let oldText = taskTextElement.textContent; // texte actuel
+
+    let newTaskText = prompt("Modifier la tâche :", oldText);
+
+    if (newTaskText === null || newTaskText.trim() === "") {
+        return;
+    }
+
+    taskTextElement.textContent = newTaskText.trim();
+}
+
+// fonction supprimer
+function deleteTask(taskItem) {
+    taskItem.remove();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"> 
+  <link rel="stylesheet" href="output.css">
+  <link rel="stylesheet" href="input.css">
+  <title>Todo List</title>
+ 
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white shadow-lg rounded-xl p-6 w-100">
+    <h1 class="text-3xl font-bold mb-4 text-center">Ma Todo List</h1>
+    <div class="flex gap-2 mb-4">
+      <input id="taskInput" type="text" class="border w-full rounded-lg px-3 py-2" placeholder="entrer une tache">
+      <button onclick="ajouterTache()" class="bg-blue-600 text-white px-4 rounded-lg">Ajouter</button>
+    </div>
+    <ul id="taskList" class="space-y-3"></ul>
+  </div>
+<script src="script.js"></script>
+
+
+</body>
+</html>
